@@ -26,7 +26,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Type, TypeVar
 
 import httpx
-from openai import OpenAI, OpenAIError
+from openai import OpenAI, OpenAIError, Timeout
 from pydantic import BaseModel, Field, ValidationError
 from pypdf import PdfReader
 
@@ -66,7 +66,7 @@ SUMMARY_CONCURRENCY = env_int("SUMMARY_CONCURRENCY", 6)
 client = OpenAI(
     api_key=LLM_API_KEY or "missing",
     base_url=LLM_BASE_URL,
-    timeout=httpx.Timeout(200.0, connect=30.0),
+    timeout=Timeout(200.0, connect=30.0),
     max_retries=3,
 )
 
